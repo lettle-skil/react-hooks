@@ -1,10 +1,10 @@
-
-import {UseEffectComponent} from './useEffect.jsx'
+import {UseRefComponent} from "./useRef.jsx";
 
 const App = ()=>{
     return (
         <div>
-            <UseEffectComponent />
+            {/*<UseEffectComponent />*/}
+            <UseRefComponent />
         </div>
     )
 }
