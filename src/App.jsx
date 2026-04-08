@@ -1,11 +1,12 @@
+import {MyProvider} from "./context";
+import Users from "./components/Users";
 
-import {UseEffectComponent} from './useEffect.jsx'
-import {UseRefComponent} from './useRef.jsx'
-const App = ()=>{
+const App = () => {
     return (
         <>
-            {/*<UseEffectComponent />*/}
-            <UseRefComponent />
+            <MyProvider>
+                <Users/>
+            </MyProvider>
         </>
     )
 }
