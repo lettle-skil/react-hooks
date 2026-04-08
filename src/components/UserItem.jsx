@@ -1,17 +1,29 @@
 import {useContext} from "react";
 import {MyContext} from "../context";
 
-const UserItem = ()=>{
+const UserItem = () => {
     const context = useContext(MyContext)
-    {
-        context.map(item=>{
-            console.log(item)
-            return (
-                <>
-                    <h3>{item.name}</h3>
-                </>
-            )
-        })
-    }
+    return (
+        <>
+            {
+                context.active ?
+                    context.users.map(item => {
+                        return (
+                            <div key={item.id}>
+                                Name : {item.name}
+                            </div>
+                        )
+                    })
+                    : null
+            }
+            <button onClick={context.setActive}>
+                Trigger It!
+            </button>
+            {/*<button onClick={()=>context.AddUser('lisen',20)}>Add User</button>*/}
+            <button onClick={()=>{
+                context.setUsers([...context.users,{id:Math.random(),name:'json',age:20}])
+            }}>Add User</button>
+        </>
+    )
 }
 export default UserItem
